@@ -31,6 +31,31 @@ function Users() {
         setUsers([...filteredUsers]);
     }
 
+
+
+   function click(){
+    console.log("button clicked");
+     let TempData = users.sort((age1,age2)=>{
+        if(age1.age < age2.age) {return -1;}
+        if(age1.age > age2.age) {return 1;}
+        
+         
+    })
+   setUsers([...TempData]);
+
+}
+  function click2(){
+
+    let TempData2 = users.sort((gender1,gender2)=>{
+        if(gender1.gender < gender2.gender) {return -1;}
+        if(gender1.gender > gender2.gender) {return 1;}
+        
+         
+    })
+   setUsers([...TempData2]);
+  }
+    
+
     return (
         <div className="container">
             <div className="row mt-3 text-center">
@@ -50,8 +75,8 @@ function Users() {
                                 <th>UserId</th>
                                 <th>Name</th>
                                 <th>EmailId</th>
-                                <th>Gender</th>
-                                <th>Age</th>
+                                <th className="text-center" onClick={e=>click2()}>Gender</th>
+                                <th className ="text-center" onClick={e=>click()}>Age</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -61,7 +86,7 @@ function Users() {
                                     <td>{user.firstName} {user.lastName}</td>
                                     <td>{user.email}</td>
                                     <td>{user.gender}</td>
-                                    <td>{user.age}</td>
+                                    <td >{user.age}</td>
                                 </tr>
                             ))}
                         </tbody>
